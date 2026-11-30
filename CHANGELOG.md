@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.16
+
+- chore(deps): bump github.com/KimMachineGun/automemlimit
+- chore(deps): bump the steadybit group with 2 updates
+- ci: restart test environments without the deployer token (#41)
+- ci: stop passing unused secrets to the shared workflow (#40)
+
 ## v1.0.15
 
 - chore(deps): bump the steadybit group with 2 updates

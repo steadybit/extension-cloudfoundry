@@ -14,15 +14,15 @@ A [Steadybit](https://www.steadybit.com/) extension for [Cloud Foundry](https://
 
 | Action | Type | Description |
 |--------|------|-------------|
-| **Stop App** | Attack | Stops an application for a configured duration, restarts on rollback |
-| **Restart App** | Attack | Restarts an application (instantaneous) |
-| **Check App State** | Check | Polls app state and validates against an expected state (Started or Stopped) with "All the time" or "At least once" check modes |
+| **Stop app** | Attack | Stops an application for a configured duration, restarts on rollback |
+| **Restart app** | Attack | Restarts an application (instantaneous) |
+| **Check app state** | Check | Polls app state and validates against an expected state (Started or Stopped) with "All the time" or "At least once" check modes |
 
-### Note on App State During Restart
+### Note on app state during restart
 
-The Cloud Foundry V3 API exposes two desired states for an app: `STARTED` and `STOPPED`. When using the **Restart App** action, the app's desired state remains `STARTED` throughout — the restart operation [stops and restarts the underlying processes](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) without changing the API-level desired state. Only the **Stop App** action sets the state to `STOPPED`.
+The Cloud Foundry V3 API exposes two desired states for an app: `STARTED` and `STOPPED`. When using the **Restart app** action, the app's desired state remains `STARTED` throughout — the restart operation [stops and restarts the underlying processes](https://docs.cloudfoundry.org/devguide/deploy-apps/start-restart-restage.html) without changing the API-level desired state. Only the **Stop app** action sets the state to `STOPPED`.
 
-This means the **Check App State** action will only observe a `STOPPED` state when the app has been explicitly stopped (via the Stop App action or `cf stop`), not during a restart.
+This means the **Check app state** action will only observe a `STOPPED` state when the app has been explicitly stopped (via the Stop app action or `cf stop`), not during a restart.
 
 ## Configuration
 
@@ -138,7 +138,7 @@ helm upgrade steadybit-extension-cloudfoundry \
     steadybit-extension-cloudfoundry/steadybit-extension-cloudfoundry
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -147,7 +147,7 @@ it using the package manager.
 
 After installing, configure the extension by editing `/etc/steadybit/extension-cloudfoundry` and then restart the service.
 
-## Local Testing with Korifi
+## Local testing with Korifi
 
 The `test/` directory contains scripts for testing against a local [Korifi](https://github.com/cloudfoundry/korifi) deployment on KIND:
 
@@ -161,9 +161,9 @@ The `test/` directory contains scripts for testing against a local [Korifi](http
 Individual test suites can be run separately:
 
 ```bash
-./test/test_stop.sh        # Test Stop App action
-./test/test_restart.sh     # Test Restart App action
-./test/test_check.sh       # Test Check App State action
+./test/test_stop.sh        # Test Stop app action
+./test/test_restart.sh     # Test Restart app action
+./test/test_check.sh       # Test Check app state action
 ```
 
 ## Extension registration

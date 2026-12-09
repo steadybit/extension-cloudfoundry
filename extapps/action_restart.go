@@ -35,7 +35,7 @@ func (a *restartAction) NewEmptyState() RestartActionState {
 func (a *restartAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.restart", TargetType),
-		Label:       "Restart App",
+		Label:       "Restart app",
 		Description: "Restart a Cloud Foundry application.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(targetIcon),
@@ -43,12 +43,12 @@ func (a *restartAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetType,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by app name",
+					Label:       "By app name",
 					Description: new("Find app by name"),
 					Query:       "cloudfoundry.app.name=\"\"",
 				},
 				{
-					Label:       "by space and app name",
+					Label:       "By space and app name",
 					Description: new("Find app by space and name"),
 					Query:       "cloudfoundry.space.name=\"\" AND cloudfoundry.app.name=\"\"",
 				},

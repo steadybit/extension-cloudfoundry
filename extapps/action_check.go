@@ -52,7 +52,7 @@ func (a *checkAppAction) NewEmptyState() CheckAppState {
 func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.check", TargetType),
-		Label:       "Check App State",
+		Label:       "Check app state",
 		Description: "Check the state of a Cloud Foundry application over time.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(targetIcon),
@@ -60,12 +60,12 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetType,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by app name",
+					Label:       "By app name",
 					Description: new("Find app by name"),
 					Query:       "cloudfoundry.app.name=\"\"",
 				},
 				{
-					Label:       "by space and app name",
+					Label:       "By space and app name",
 					Description: new("Find app by space and name"),
 					Query:       "cloudfoundry.space.name=\"\" AND cloudfoundry.app.name=\"\"",
 				},
@@ -87,7 +87,7 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "expectedState",
-				Label:        "Expected State",
+				Label:        "Expected state",
 				Description:  new("The expected app state during the check."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(AppStateStarted),
@@ -106,7 +106,7 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State Check Mode",
+				Label:        "State check mode",
 				Description:  new("How should the state be checked?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),

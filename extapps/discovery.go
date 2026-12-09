@@ -42,7 +42,7 @@ func (d *appDiscovery) Describe() discovery_kit_api.DiscoveryDescription {
 func (d *appDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 	return discovery_kit_api.TargetDescription{
 		Id:       TargetType,
-		Label:    discovery_kit_api.PluralLabel{One: "Cloud Foundry App", Other: "Cloud Foundry Apps"},
+		Label:    discovery_kit_api.PluralLabel{One: "Cloud Foundry app", Other: "Cloud Foundry apps"},
 		Category: new("Cloud Foundry"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(targetIcon),
@@ -63,35 +63,35 @@ func (d *appDiscovery) DescribeAttributes() []discovery_kit_api.AttributeDescrip
 	return []discovery_kit_api.AttributeDescription{
 		{
 			Attribute: "cloudfoundry.app.name",
-			Label:     discovery_kit_api.PluralLabel{One: "CF App Name", Other: "CF App Names"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF app name", Other: "CF app names"},
 		},
 		{
 			Attribute: "cloudfoundry.app.guid",
-			Label:     discovery_kit_api.PluralLabel{One: "CF App GUID", Other: "CF App GUIDs"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF app GUID", Other: "CF app GUIDs"},
 		},
 		{
 			Attribute: "cloudfoundry.space.name",
-			Label:     discovery_kit_api.PluralLabel{One: "CF Space Name", Other: "CF Space Names"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF space name", Other: "CF space names"},
 		},
 		{
 			Attribute: "cloudfoundry.space.guid",
-			Label:     discovery_kit_api.PluralLabel{One: "CF Space GUID", Other: "CF Space GUIDs"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF space GUID", Other: "CF space GUIDs"},
 		},
 		{
 			Attribute: "cloudfoundry.org.name",
-			Label:     discovery_kit_api.PluralLabel{One: "CF Org Name", Other: "CF Org Names"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF org name", Other: "CF org names"},
 		},
 		{
 			Attribute: "cloudfoundry.org.guid",
-			Label:     discovery_kit_api.PluralLabel{One: "CF Org GUID", Other: "CF Org GUIDs"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF org GUID", Other: "CF org GUIDs"},
 		},
 		{
 			Attribute: "cloudfoundry.app.lifecycle.type",
-			Label:     discovery_kit_api.PluralLabel{One: "CF Lifecycle Type", Other: "CF Lifecycle Types"},
+			Label:     discovery_kit_api.PluralLabel{One: "CF lifecycle type", Other: "CF lifecycle types"},
 		},
 		{
 			Attribute: "cloudfoundry.app.reportedBy",
-			Label:     discovery_kit_api.PluralLabel{One: "reported by", Other: "reported by"},
+			Label:     discovery_kit_api.PluralLabel{One: "Reported by", Other: "Reported by"},
 		},
 	}
 }

@@ -36,7 +36,7 @@ func (a *stopAction) NewEmptyState() StopActionState {
 func (a *stopAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.stop", TargetType),
-		Label:       "Stop App",
+		Label:       "Stop app",
 		Description: "Stop a Cloud Foundry application. The app will be restarted when the action ends.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(targetIcon),
@@ -44,12 +44,12 @@ func (a *stopAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetType,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by app name",
+					Label:       "By app name",
 					Description: new("Find app by name"),
 					Query:       "cloudfoundry.app.name=\"\"",
 				},
 				{
-					Label:       "by space and app name",
+					Label:       "By space and app name",
 					Description: new("Find app by space and name"),
 					Query:       "cloudfoundry.space.name=\"\" AND cloudfoundry.app.name=\"\"",
 				},

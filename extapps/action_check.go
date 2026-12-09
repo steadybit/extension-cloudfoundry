@@ -136,7 +136,7 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "CF App State",
+				Title: "CF app state",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.id",
 				},
@@ -229,7 +229,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 			if state.FailEarly {
 				// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("App '%s' is in state '%s', expected '%s'.",
+					Title: fmt.Sprintf("App '%s' is in state '%s', expected '%s'",
 						state.AppName, currentState, state.ExpectedState),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
@@ -253,7 +253,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 		}
 		if completed && !state.StateCheckSuccess {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("App '%s' never reached state '%s' during check duration.",
+				Title: fmt.Sprintf("App '%s' never reached state '%s' during check duration",
 					state.AppName, state.ExpectedState),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})

@@ -106,8 +106,8 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "stateCheckMode",
-				Label:        "State check mode",
-				Description:  new("How should the state be checked?"),
+				Label:        "Check mode",
+				Description:  new("Should the step succeed if the expected state is observed at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(stateCheckModeAllTheTime),
 				Options: new([]action_kit_api.ParameterOption{
@@ -136,7 +136,7 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "CF app state",
+				Title: "Cloud Foundry app state",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "metric.id",
 				},

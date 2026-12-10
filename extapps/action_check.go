@@ -237,7 +237,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 				// Keep collecting events and remember the deviation to report it at the end of the
 				// step (past tense - the state may have recovered by the time this is reported).
 				state.DeviationSeen = true
-				state.DeviationTitle = fmt.Sprintf("App \"%s\" was in state \"%s\", expected \"%s\".",
+				state.DeviationTitle = fmt.Sprintf("App \"%s\" was in state \"%s\", expected \"%s\"",
 					state.AppName, currentState, state.ExpectedState)
 			}
 		}

@@ -43,12 +43,12 @@ func (a *restartAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetType,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By app name",
+					Label:       "App name",
 					Description: new("Find app by name"),
 					Query:       "cloudfoundry.app.name=\"\"",
 				},
 				{
-					Label:       "By space and app name",
+					Label:       "Space and app name",
 					Description: new("Find app by space and name"),
 					Query:       "cloudfoundry.space.name=\"\" AND cloudfoundry.app.name=\"\"",
 				},
@@ -91,7 +91,7 @@ func (a *restartAction) Start(_ context.Context, state *RestartActionState) (*ac
 		Messages: &[]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Restarted Cloud Foundry app '%s'", state.AppName),
+				Message: fmt.Sprintf("Restarted Cloud Foundry app \"%s\"", state.AppName),
 			},
 		},
 	}, nil

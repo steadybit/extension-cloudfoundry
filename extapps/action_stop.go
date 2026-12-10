@@ -111,7 +111,7 @@ func (a *stopAction) Start(_ context.Context, state *StopActionState) (*action_k
 		Messages: &[]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Stopped Cloud Foundry app '%s'", state.AppName),
+				Message: fmt.Sprintf("Stopped Cloud Foundry app \"%s\"", state.AppName),
 			},
 		},
 	}, nil
@@ -137,7 +137,7 @@ func (a *stopAction) Stop(_ context.Context, state *StopActionState) (*action_ki
 		Messages: &[]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Restarted Cloud Foundry app '%s'", state.AppName),
+				Message: fmt.Sprintf("Restarted Cloud Foundry app \"%s\"", state.AppName),
 			},
 		},
 	}, nil

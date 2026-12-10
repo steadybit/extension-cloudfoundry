@@ -126,7 +126,7 @@ func (a *checkAppAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "failEarly",
 				Label:        "Fail early",
-				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the 'All the time' mode; 'At least once' can only be evaluated at the end of the step."),
+				Description:  new("If enabled, the check fails as soon as a deviating state is observed. If disabled, the check keeps collecting events for the whole duration and only fails at the end of the step. Only affects the \"All the time\" mode; \"At least once\" can only be evaluated at the end of the step."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -229,7 +229,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 			if state.FailEarly {
 				// Fail as soon as a deviating state is observed (present tense - it is deviating now).
 				checkError = new(action_kit_api.ActionKitError{
-					Title: fmt.Sprintf("App '%s' is in state '%s', expected '%s'",
+					Title: fmt.Sprintf("App \"%s\" is in state \"%s\", expected \"%s\"",
 						state.AppName, currentState, state.ExpectedState),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
@@ -237,7 +237,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 				// Keep collecting events and remember the deviation to report it at the end of the
 				// step (past tense - the state may have recovered by the time this is reported).
 				state.DeviationSeen = true
-				state.DeviationTitle = fmt.Sprintf("App '%s' was in state '%s', expected '%s'.",
+				state.DeviationTitle = fmt.Sprintf("App \"%s\" was in state \"%s\", expected \"%s\".",
 					state.AppName, currentState, state.ExpectedState)
 			}
 		}
@@ -253,7 +253,7 @@ func checkAppStatus(state *CheckAppState) (*action_kit_api.StatusResult, error) 
 		}
 		if completed && !state.StateCheckSuccess {
 			checkError = new(action_kit_api.ActionKitError{
-				Title: fmt.Sprintf("App '%s' never reached state '%s' during check duration",
+				Title: fmt.Sprintf("App \"%s\" never reached state \"%s\" during check duration",
 					state.AppName, state.ExpectedState),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			})

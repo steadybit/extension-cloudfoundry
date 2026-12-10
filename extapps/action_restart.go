@@ -91,7 +91,7 @@ func (a *restartAction) Start(_ context.Context, state *RestartActionState) (*ac
 		Messages: &[]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("Restarted Cloud Foundry app '%s'", state.AppName),
+				Message: fmt.Sprintf("Restarted Cloud Foundry app \"%s\"", state.AppName),
 			},
 		},
 	}, nil

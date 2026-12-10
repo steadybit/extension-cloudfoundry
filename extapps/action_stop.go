@@ -44,12 +44,12 @@ func (a *stopAction) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetType,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By app name",
+					Label:       "App name",
 					Description: new("Find app by name"),
 					Query:       "cloudfoundry.app.name=\"\"",
 				},
 				{
-					Label:       "By space and app name",
+					Label:       "Space and app name",
 					Description: new("Find app by space and name"),
 					Query:       "cloudfoundry.space.name=\"\" AND cloudfoundry.app.name=\"\"",
 				},
